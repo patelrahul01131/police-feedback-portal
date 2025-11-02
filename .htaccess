@@ -1,0 +1,17 @@
+ReWriteEngine On
+
+ReWriteRule ^root/user_list/([0-9]+) root/user_list.php?id=$1
+# ReWriteRule ^company_analyse/([A-Za-z]+)/(([1-9])+(?:-?\d){4,}) company_analyse.php?com=$1&date=$2
+# ReWriteRule ^company_analyse/([A-Za-z]+) company_analyse.php?com=$1
+
+ReWriteCond %{REQUEST_FILENAME} !-d
+
+
+ReWriteCond %{REQUEST_FILENAME}.php -f
+ReWriteRule ^(.*)$ $1.php
+
+
+ReWriteCond %{REQUEST_FILENAME}.html -f
+ReWriteRule ^(.*)$ $1.html
+
+
